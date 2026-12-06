@@ -1,0 +1,403 @@
+/* ---------- Shared ---------- */
+.kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(122, 12, 18, 0.08);
+  color: var(--red);
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.kicker.light {
+  background: rgba(245, 184, 46, 0.16);
+  color: var(--gold);
+}
+.center-head {
+  text-align: center;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+/* ---------- Why choose us ---------- */
+.why-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(245, 184, 46, 0.2), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(163, 18, 26, 0.6), transparent 45%),
+    var(--red-dark);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+.why-card {
+  position: relative;
+  padding: 28px 26px 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.why-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--gold);
+}
+.why-card::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.why-card:hover::after {
+  transform: scaleX(1);
+}
+.why-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--gold);
+  font-size: 1.7rem;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(245, 184, 46, 0.3);
+  transition: transform 0.3s ease;
+}
+.why-card:hover .why-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+.why-card h3 {
+  color: var(--white);
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+.why-card p {
+  color: rgba(255, 255, 255, 0.76);
+}
+.why-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 36px;
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: linear-gradient(100deg, var(--gold), #ffd978);
+  color: var(--red-dark);
+}
+.why-cta p {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.why-cta .btn {
+  background: var(--red-dark);
+  color: var(--gold);
+}
+
+/* ---------- How it works (timeline) ---------- */
+.process-section {
+  background: var(--white);
+}
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 12.5%;
+  right: 12.5%;
+  border-top: 3px dashed rgba(122, 12, 18, 0.3);
+}
+.timeline-dot {
+  position: absolute;
+  top: 31px;
+  left: 12.5%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(245, 184, 46, 0.35);
+  animation: tlDrive 6s ease-in-out infinite;
+}
+@keyframes tlDrive {
+  0% { left: 12.5%; }
+  100% { left: 87.5%; }
+}
+.tl-step {
+  position: relative;
+  text-align: center;
+  padding: 0 8px;
+}
+.tl-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), #a3121a);
+  font-size: 1.8rem;
+  box-shadow: 0 0 0 6px var(--white), 0 12px 26px rgba(122, 12, 18, 0.3);
+  transition: transform 0.3s ease;
+}
+.tl-step:hover .tl-badge {
+  transform: scale(1.1) rotate(-6deg);
+}
+.tl-n {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--red-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 2px solid var(--white);
+}
+.tl-step h3 {
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.tl-step p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Get a free quote ---------- */
+.quote-section {
+  position: relative;
+  background: linear-gradient(180deg, var(--soft), #fff1d9);
+}
+.quote-wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.quote-card .kicker {
+  align-self: flex-start;
+}
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px 34px;
+  padding: 38px 34px;
+  border-radius: 24px;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 184, 46, 0.3), transparent 50%),
+    linear-gradient(160deg, var(--red), var(--red-dark));
+  box-shadow: 0 22px 50px rgba(77, 7, 11, 0.3);
+}
+.quote-card h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+.quote-card h2 span {
+  color: var(--gold);
+}
+.quote-card .quote-lead {
+  margin-top: 8px;
+  opacity: 0.86;
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.contact-row:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(6px);
+}
+.ci {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--gold);
+  font-size: 1.4rem;
+}
+.ci.wa {
+  background: var(--wa);
+}
+.contact-row small {
+  display: block;
+  opacity: 0.75;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contact-row strong {
+  font-size: 1.25rem;
+}
+.next-title {
+  margin-top: 30px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 800;
+}
+.next-steps {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+}
+.next-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.next-steps b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--red-dark);
+  font-size: 0.85rem;
+}
+.quote-form-wrap {
+  padding: 34px 32px;
+  border-radius: 24px;
+}
+.form-title {
+  color: var(--red);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.form-sub {
+  color: var(--muted);
+  margin: 4px 0 20px;
+}
+.field-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #d9cdbf;
+  background: #fffdfb;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--red);
+}
+.chip.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(122, 12, 18, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .quote-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 40px;
+  }
+  .timeline::before {
+    top: 36px;
+    bottom: 36px;
+    left: 35px;
+    right: auto;
+    border-top: 0;
+    border-left: 3px dashed rgba(122, 12, 18, 0.3);
+  }
+  .timeline-dot {
+    display: none;
+  }
+  .tl-step {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 18px;
+    align-items: start;
+    text-align: left;
+    padding: 0;
+  }
+  .tl-badge {
+    margin: 0;
+  }
+  .tl-body {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .why-cta {
+    padding: 20px;
+  }
+  .why-cta .btn {
+    width: 100%;
+  }
+  .quote-card,
+  .quote-form-wrap {
+    padding: 26px 20px;
+  }
+}
