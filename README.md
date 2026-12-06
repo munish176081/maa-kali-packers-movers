@@ -1,6 +1,6 @@
 # Maa Kali Packers and Movers
 
-One-page Next.js (App Router, TypeScript) website. Phone / WhatsApp: 9582780672.
+One-page Next.js (App Router, TypeScript) website.
 
 ## Run locally
 
